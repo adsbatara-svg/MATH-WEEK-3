@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#173b68">
+<title>Year 6 Mathematics | English–Lao Quiz</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Lao:wght@400;500;600;700&display=swap');
+:root{--navy:#173b68;--blue:#2563eb;--pale:#eef5ff;--ink:#172033;--muted:#64748b;--line:#dce5f0;--green:#15803d;--greenbg:#ecfdf3;--red:#b91c1c;--redbg:#fff1f2;--gold:#b7791f;--goldbg:#fff8e7}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#eef4fb 0%,#f8fafc 55%,#edf6f5 100%);color:var(--ink);font-family:Inter,"Noto Sans Lao",sans-serif;line-height:1.6}
+.lao{font-family:"Noto Sans Lao",Inter,sans-serif}
+.container{width:min(980px,94%);margin:28px auto 50px}
+.hero{background:linear-gradient(120deg,#173b68,#245a91);color:white;padding:28px 30px;border-radius:22px;box-shadow:0 12px 30px #173b6822}
+.hero h1{margin:0;font-size:clamp(1.5rem,4vw,2.2rem);line-height:1.25}
+.hero p{margin:8px 0 0;color:#e1edff}
+.pill{display:inline-block;margin-bottom:12px;padding:5px 11px;border:1px solid #ffffff55;border-radius:99px;font-size:.78rem;letter-spacing:.04em}
+.panel,.quiz-card,.result-card{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:20px;box-shadow:0 5px 18px #1e3a5f0a}
+h2,h3{color:var(--navy);line-height:1.3}
+h2{margin:0 0 14px;font-size:1.35rem}
+h3{margin:0 0 8px;font-size:1.08rem}
+label{display:block;font-weight:650;margin:12px 0 6px}
+input{width:100%;padding:12px 13px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:#fff}
+input:focus{outline:3px solid #bfdbfe;border-color:var(--blue)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{font:inherit;font-weight:700;border:0;border-radius:11px;padding:12px 18px;cursor:pointer;transition:.18s}
+button:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.primary{background:var(--blue);color:white}
+.primary:hover{background:#1d4ed8}
+.secondary{background:#eaf0f7;color:var(--navy)}
+.secondary:hover{background:#dce8f5}
+button:disabled{opacity:.45;cursor:not-allowed}
+.start-btn{width:100%;margin-top:18px}
+.instructions{padding:14px 16px;background:#f3f7fc;border-radius:12px;margin-top:16px}
+.instructions p{margin:4px 0}
+.hidden{display:none!important}
+.topline{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;color:var(--muted);font-weight:650;font-size:.9rem}
+.progress-track{height:9px;background:#e8eef5;border-radius:99px;overflow:hidden;margin:12px 0 18px}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#2563eb,#38bdf8);transition:width .25s}
+.topic-example{background:var(--goldbg);border:1px solid #f2d48c;border-left:5px solid #d69e2e;padding:17px;border-radius:13px;margin-bottom:20px}
+.topic-example .eyebrow{color:#8a5a12;font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.topic-example p{margin:7px 0}
+.question-title{font-size:1.2rem;font-weight:750;margin:18px 0 5px}
+.translation{color:#40536c;margin:0 0 16px;font-size:1.02rem}
+.options{display:grid;gap:10px;margin-top:16px}
+.option{display:flex;align-items:flex-start;gap:12px;text-align:left;width:100%;background:white;border:1.5px solid var(--line);color:var(--ink);padding:14px;border-radius:12px;font-weight:500}
+.option:hover:not(:disabled){border-color:#8bb7f5;background:#f7fbff}
+.option .letter{flex:0 0 30px;height:30px;border-radius:9px;background:#edf2f8;color:var(--navy);display:grid;place-items:center;font-weight:800}
+.option.correct{border-color:#22a06b;background:var(--greenbg)}
+.option.correct .letter{background:#15803d;color:white}
+.option.incorrect{border-color:#ef7777;background:var(--redbg)}
+.option.incorrect .letter{background:#b91c1c;color:white}
+.option:disabled{cursor:default;opacity:1}
+.feedback{margin-top:18px;padding:17px;border-radius:13px;border:1px solid}
+.feedback.good{background:var(--greenbg);border-color:#9cddb7}
+.feedback.bad{background:var(--redbg);border-color:#f4b1b7}
+.feedback h3{margin:0 0 8px}
+.feedback p{margin:7px 0}
+.feedback .explain-label{font-weight:800;color:var(--navy);font-size:.85rem;text-transform:uppercase;letter-spacing:.03em}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px}
+.nav button{min-width:115px}
+.note{color:var(--muted);font-size:.88rem}
+.score-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.score-box{background:#f3f7fc;border-radius:13px;padding:15px;text-align:center}
+.score-box strong{display:block;font-size:1.55rem;color:var(--navy)}
+.score-box span{font-size:.84rem;color:var(--muted)}
+.review-item{border-top:1px solid var(--line);padding:16px 0}
+.review-item:first-child{border-top:0}
+.review-item p{margin:5px 0}
+.review-correct{color:var(--green);font-weight:700}
+.review-wrong{color:var(--red);font-weight:700}
+.footer{text-align:center;color:var(--muted);font-size:.82rem;margin:22px 0}
+@media(max-width:620px){.container{width:94%;margin:14px auto 30px}.hero{padding:22px 19px}.panel,.quiz-card,.result-card{padding:18px}.form-grid{grid-template-columns:1fr}.score-grid{grid-template-columns:1fr 1fr 1fr;gap:7px}.score-box{padding:10px 5px}.score-box strong{font-size:1.25rem}.nav button{min-width:0;flex:1;padding:11px 8px}}
+</style>
+</head>
+<body>
+<main class="container">
+<header class="hero">
+  <span class="pill">YEAR 6 • MATHEMATICS • ENGLISH–LAO</span>
+  <h1>Mathematics Practice Quiz</h1>
+  <p class="lao">ແບບທົດສອບຝຶກຫັດວິຊາຄະນິດສາດ</p>
+  <p>Fractions • Decimals • Percentages</p>
+</header>
+
+<section id="startScreen" class="panel">
+  <h2>Student Information | ຂໍ້ມູນນັກຮຽນ</h2>
+  <div class="form-grid">
+    <div><label for="studentName">Student's name | <span class="lao">ຊື່ນັກຮຽນ</span></label><input id="studentName" autocomplete="name" placeholder="Enter your full name"></div>
+    <div><label for="className">Class | <span class="lao">ຫ້ອງຮຽນ</span></label><input id="className" placeholder="e.g. Year 6A"></div>
+  </div>
+  <div class="instructions">
+    <h3>Directions | <span class="lao">ຄຳແນະນຳ</span></h3>
+    <p>Read each question in English and Lao. Study the worked example at the beginning of each topic. Choose ONE answer (A, B, C, or D). Your answer will be checked immediately, and an explanation in both languages will appear. You cannot change an answer after selecting it. Each question is worth 1 point.</p>
+    <p class="lao">ອ່ານແຕ່ລະຄຳຖາມເປັນພາສາອັງກິດ ແລະ ພາສາລາວ. ສຶກສາຕົວຢ່າງການແກ້ໂຈດກ່ອນເລີ່ມແຕ່ລະຫົວຂໍ້. ເລືອກພຽງໜຶ່ງຄຳຕອບ (A, B, C ຫຼື D). ລະບົບຈະກວດຄຳຕອບທັນທີ ແລະ ສະແດງຄຳອະທິບາຍເປັນສອງພາສາ. ຫຼັງຈາກເລືອກແລ້ວ ຈະບໍ່ສາມາດປ່ຽນຄຳຕອບໄດ້. ແຕ່ລະຂໍ້ມີ 1 ຄະແນນ.</p>
+  </div>
+  <p class="note">20 questions • Moderate difficulty • 20 points total</p>
+  <button class="primary start-btn" id="startBtn">Start Quiz | <span class="lao">ເລີ່ມທົດສອບ</span></button>
+</section>
+
+<section id="quizScreen" class="quiz-card hidden">
+  <div class="topline"><span id="questionCounter">Question 1 of 20</span><span id="scoreCounter">Score: 0 / 20</span></div>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+  <div id="topicExample" class="topic-example hidden"></div>
+  <div class="topline"><span id="topicLabel"></span><span>1 point | <span class="lao">1 ຄະແນນ</span></span></div>
+  <div class="question-title" id="questionEnglish"></div>
+  <p class="translation lao" id="questionLao"></p>
+  <div class="options" id="options"></div>
+  <div id="feedback" class="feedback hidden" aria-live="polite"></div>
+  <div class="nav">
+    <button class="secondary" id="prevBtn">← Previous</button>
+    <button class="primary" id="nextBtn" disabled>Next →</button>
+  </div>
+  <p class="note" style="margin-top:12px">Select one answer to unlock the Next button. | <span class="lao">ເລືອກຄຳຕອບໜຶ່ງຂໍ້ ເພື່ອໄປຕໍ່.</span></p>
+</section>
+
+<section id="resultScreen" class="result-card hidden">
+  <h2>Quiz Results | <span class="lao">ຜົນການທົດສອບ</span></h2>
+  <p id="studentResult"></p>
+  <div class="score-grid">
+    <div class="score-box"><strong id="correctCount">0</strong><span>Correct</span></div>
+    <div class="score-box"><strong id="incorrectCount">0</strong><span>Incorrect</span></div>
+    <div class="score-box"><strong id="percentage">0%</strong><span>Percentage</span></div>
+  </div>
+  <h3 id="performance"></h3>
+  <p class="lao" id="performanceLao"></p>
+  <p><strong>Final score:</strong> <span id="finalScore"></span> / 20</p>
+  <button class="primary" id="reviewBtn">Review Answers | <span class="lao">ກວດເບິ່ງຄຳຕອບ</span></button>
+  <button class="secondary" id="printBtn">Print Results</button>
+  <div id="reviewArea" class="hidden" style="margin-top:22px">
+    <h2>Answer Review | <span class="lao">ການທົບທວນຄຳຕອບ</span></h2>
+    <div id="reviewList"></div>
+  </div>
+  <button class="secondary" id="restartBtn" style="margin-top:18px">Restart Quiz</button>
+</section>
+<div class="footer">Practice carefully. Learn from every answer! | <span class="lao">ຝຶກຝົນຢ່າງຕັ້ງໃຈ ແລະ ຮຽນຮູ້ຈາກທຸກຄຳຕອບ!</span></div>
+</main>
+
+<script>
+const topics = {
+  fractions: {
+    title:"Topic 1: Fractions | ຫົວຂໍ້ທີ 1: ເສດສ່ວນ",
+    example:{
+      en:"Example: Find 1/2 + 1/4. First, use a common denominator of 4. Convert 1/2 to 2/4. Then add: 2/4 + 1/4 = 3/4.",
+      lo:"ຕົວຢ່າງ: ຈົ່ງຫາ 1/2 + 1/4. ກ່ອນອື່ນ ໃຫ້ໃຊ້ສ່ວນຮ່ວມເປັນ 4. ປ່ຽນ 1/2 ເປັນ 2/4. ຈາກນັ້ນ ນຳມາບວກກັນ: 2/4 + 1/4 = 3/4."
+    }
+  },
+  decimals: {
+    title:"Topic 2: Decimals | ຫົວຂໍ້ທີ 2: ຈຳນວນທົດສະນິຍົມ",
+    example:{
+      en:"Example: Calculate 2.35 + 1.40. Line up the decimal points, then add: 2.35 + 1.40 = 3.75.",
+      lo:"ຕົວຢ່າງ: ຈົ່ງຄຳນວນ 2.35 + 1.40. ຈັດຈຸດທົດສະນິຍົມໃຫ້ກົງກັນ ແລ້ວບວກ: 2.35 + 1.40 = 3.75."
+    }
+  },
+  percentages: {
+    title:"Topic 3: Percentages | ຫົວຂໍ້ທີ 3: ເປີເຊັນ",
+    example:{
+      en:"Example: Find 25% of 80. Convert 25% to 25/100 = 0.25. Multiply: 0.25 × 80 = 20. Therefore, 25% of 80 is 20.",
+      lo:"ຕົວຢ່າງ: ຈົ່ງຫາ 25% ຂອງ 80. ປ່ຽນ 25% ເປັນ 25/100 = 0.25. ນຳໄປຄູນ: 0.25 × 80 = 20. ດັ່ງນັ້ນ 25% ຂອງ 80 ເທົ່າກັບ 20."
+    }
+  }
+};
+
+const questions = [
+{topic:"fractions",en:"What is 3/4 + 1/8?",lo:"3/4 + 1/8 ມີຄ່າເທົ່າໃດ?",opts:[["5/8","5/8"],["7/8","7/8"],["1","1"],["4/12","4/12"]],a:1,ex:"Convert 3/4 to 6/8. Then add: 6/8 + 1/8 = 7/8.",lx:"ປ່ຽນ 3/4 ເປັນ 6/8. ຈາກນັ້ນ ບວກ: 6/8 + 1/8 = 7/8."},
+{topic:"fractions",en:"Which fraction is equivalent to 2/3?",lo:"ເສດສ່ວນໃດມີຄ່າເທົ່າກັບ 2/3?",opts:[["3/5","3/5"],["4/6","4/6"],["2/6","2/6"],["6/12","6/12"]],a:1,ex:"Multiply the numerator and denominator of 2/3 by 2: (2 × 2)/(3 × 2) = 4/6.",lx:"ຄູນທັງຕົວເສດ ແລະ ຕົວສ່ວນຂອງ 2/3 ດ້ວຍ 2: (2 × 2)/(3 × 2) = 4/6."},
+{topic:"fractions",en:"Calculate 5/6 − 1/3.",lo:"ຈົ່ງຄຳນວນ 5/6 − 1/3.",opts:[["4/3","4/3"],["2/6","2/6"],["1/2","1/2"],["4/6","4/6"]],a:2,ex:"Convert 1/3 to 2/6. Subtract: 5/6 − 2/6 = 3/6 = 1/2.",lx:"ປ່ຽນ 1/3 ເປັນ 2/6. ລົບ: 5/6 − 2/6 = 3/6 = 1/2."},
+{topic:"fractions",en:"What is 2/5 of 30?",lo:"2/5 ຂອງ 30 ເທົ່າກັບເທົ່າໃດ?",opts:[["10","10"],["12","12"],["15","15"],["18","18"]],a:1,ex:"Find one fifth first: 30 ÷ 5 = 6. Then multiply by 2: 6 × 2 = 12.",lx:"ຫາໜຶ່ງສ່ວນຫ້າກ່ອນ: 30 ÷ 5 = 6. ແລ້ວຄູນດ້ວຍ 2: 6 × 2 = 12."},
+{topic:"fractions",en:"Simplify 18/24 to its lowest terms.",lo:"ຈົ່ງຫຍໍ້ 18/24 ໃຫ້ເປັນເສດສ່ວນຢ່າງຕ່ຳ.",opts:[["2/3","2/3"],["3/4","3/4"],["4/5","4/5"],["6/8","6/8"]],a:1,ex:"The greatest common divisor of 18 and 24 is 6. Divide both by 6: 18/24 = 3/4.",lx:"ຕົວຫານຮ່ວມທີ່ຫຼາຍທີ່ສຸດຂອງ 18 ແລະ 24 ແມ່ນ 6. ຫານທັງສອງດ້ວຍ 6: 18/24 = 3/4."},
+{topic:"fractions",en:"A pizza is cut into 8 equal slices. Mia eats 3 slices. What fraction is left?",lo:"ພິຊຊ່າໜຶ່ງຖືກຕັດເປັນ 8 ສ່ວນເທົ່າກັນ. ມີອາກິນໄປ 3 ສ່ວນ. ຍັງເຫຼືອເປັນເສດສ່ວນເທົ່າໃດ?",opts:[["3/8","3/8"],["5/8","5/8"],["1/8","1/8"],["5/3","5/3"]],a:1,ex:"There are 8 slices and 3 are eaten, so 8 − 3 = 5 slices remain. The fraction left is 5/8.",lx:"ມີທັງໝົດ 8 ສ່ວນ ແລະ ກິນໄປ 3 ສ່ວນ, ດັ່ງນັ້ນ 8 − 3 = 5 ສ່ວນຍັງເຫຼືອ. ເສດສ່ວນທີ່ເຫຼືອແມ່ນ 5/8."},
+{topic:"fractions",en:"Which is greater: 3/5 or 2/3?",lo:"ຈຳນວນໃດມີຄ່າຫຼາຍກວ່າ: 3/5 ຫຼື 2/3?",opts:[["3/5","3/5"],["2/3","2/3"],["They are equal","ມີຄ່າເທົ່າກັນ"],["Cannot be compared","ບໍ່ສາມາດປຽບທຽບໄດ້"]],a:1,ex:"Use a common denominator of 15: 3/5 = 9/15 and 2/3 = 10/15. Since 10/15 > 9/15, 2/3 is greater.",lx:"ໃຊ້ສ່ວນຮ່ວມເປັນ 15: 3/5 = 9/15 ແລະ 2/3 = 10/15. ເນື່ອງຈາກ 10/15 > 9/15, ດັ່ງນັ້ນ 2/3 ໃຫຍ່ກວ່າ."},
+
+{topic:"decimals",en:"Calculate 4.6 + 2.75.",lo:"ຈົ່ງຄຳນວນ 4.6 + 2.75.",opts:[["6.81","6.81"],["7.25","7.25"],["7.35","7.35"],["7.45","7.45"]],a:2,ex:"Write 4.6 as 4.60. Then add: 4.60 + 2.75 = 7.35.",lx:"ຂຽນ 4.6 ເປັນ 4.60. ຈາກນັ້ນ ບວກ: 4.60 + 2.75 = 7.35."},
+{topic:"decimals",en:"Calculate 8.2 − 3.65.",lo:"ຈົ່ງຄຳນວນ 8.2 − 3.65.",opts:[["4.45","4.45"],["4.55","4.55"],["5.45","5.45"],["5.55","5.55"]],a:1,ex:"Write 8.2 as 8.20. Subtract: 8.20 − 3.65 = 4.55.",lx:"ຂຽນ 8.2 ເປັນ 8.20. ລົບ: 8.20 − 3.65 = 4.55."},
+{topic:"decimals",en:"What is 0.7 × 6?",lo:"0.7 × 6 ມີຄ່າເທົ່າໃດ?",opts:[["0.42","0.42"],["4.2","4.2"],["42","42"],["0.13","0.13"]],a:1,ex:"Multiply 7 × 6 = 42. Since 0.7 has one decimal place, the answer is 4.2.",lx:"ຄູນ 7 × 6 = 42. ເນື່ອງຈາກ 0.7 ມີຈຸດທົດສະນິຍົມໜຶ່ງຕຳແໜ່ງ, ຄຳຕອບແມ່ນ 4.2."},
+{topic:"decimals",en:"Calculate 5.4 ÷ 0.9.",lo:"ຈົ່ງຄຳນວນ 5.4 ÷ 0.9.",opts:[["0.6","0.6"],["6","6"],["60","60"],["4.5","4.5"]],a:1,ex:"Multiply both numbers by 10: 5.4 ÷ 0.9 = 54 ÷ 9 = 6.",lx:"ຄູນທັງສອງຈຳນວນດ້ວຍ 10: 5.4 ÷ 0.9 = 54 ÷ 9 = 6."},
+{topic:"decimals",en:"In the number 3.72, what is the place value of the digit 7?",lo:"ໃນຈຳນວນ 3.72 ເລກ 7 ຢູ່ໃນຫຼັກໃດ?",opts:[["Ones","ຫຼັກໜ່ວຍ"],["Tenths","ຫຼັກສ່ວນສິບ"],["Hundredths","ຫຼັກສ່ວນຮ້ອຍ"],["Thousandths","ຫຼັກສ່ວນພັນ"]],a:1,ex:"The first digit after the decimal point is the tenths place. In 3.72, the 7 represents 7 tenths, or 0.7.",lx:"ຕົວເລກຕົວທຳອິດຫຼັງຈຸດທົດສະນິຍົມແມ່ນຫຼັກສ່ວນສິບ. ໃນ 3.72, ເລກ 7 ໝາຍເຖິງ 7 ສ່ວນສິບ ຫຼື 0.7."},
+{topic:"decimals",en:"Round 6.847 to the nearest hundredth.",lo:"ຈົ່ງປັດ 6.847 ໃຫ້ເປັນສ່ວນຮ້ອຍທີ່ໃກ້ຄຽງທີ່ສຸດ.",opts:[["6.80","6.80"],["6.84","6.84"],["6.85","6.85"],["6.90","6.90"]],a:2,ex:"The hundredths digit is 4. The next digit is 7, so round the 4 up to 5. The result is 6.85.",lx:"ເລກໃນຫຼັກສ່ວນຮ້ອຍແມ່ນ 4. ເລກຖັດໄປແມ່ນ 7, ດັ່ງນັ້ນ ປັດ 4 ຂຶ້ນເປັນ 5. ຜົນລັບແມ່ນ 6.85."},
+{topic:"decimals",en:"A ribbon is 2.5 metres long. Another ribbon is 1.75 metres long. What is their total length?",lo:"ໂບເສັ້ນໜຶ່ງຍາວ 2.5 ແມັດ. ອີກເສັ້ນໜຶ່ງຍາວ 1.75 ແມັດ. ໂບທັງສອງເສັ້ນຍາວລວມກັນເທົ່າໃດ?",opts:[["3.25 m","3.25 ແມັດ"],["4.15 m","4.15 ແມັດ"],["4.25 m","4.25 ແມັດ"],["4.75 m","4.75 ແມັດ"]],a:2,ex:"Add the lengths: 2.50 m + 1.75 m = 4.25 m.",lx:"ນຳຄວາມຍາວມາບວກກັນ: 2.50 ແມັດ + 1.75 ແມັດ = 4.25 ແມັດ."},
+
+{topic:"percentages",en:"What is 10% of 250?",lo:"10% ຂອງ 250 ເທົ່າກັບເທົ່າໃດ?",opts:[["2.5","2.5"],["15","15"],["25","25"],["2500","2500"]],a:2,ex:"10% = 10/100 = 0.1. Then 0.1 × 250 = 25.",lx:"10% = 10/100 = 0.1. ຈາກນັ້ນ 0.1 × 250 = 25."},
+{topic:"percentages",en:"Convert 3/5 into a percentage.",lo:"ຈົ່ງປ່ຽນ 3/5 ໃຫ້ເປັນເປີເຊັນ.",opts:[["30%","30%"],["50%","50%"],["60%","60%"],["80%","80%"]],a:2,ex:"Divide 3 by 5: 3 ÷ 5 = 0.6. Multiply by 100: 0.6 × 100 = 60%.",lx:"ນຳ 3 ຫານດ້ວຍ 5: 3 ÷ 5 = 0.6. ຄູນດ້ວຍ 100: 0.6 × 100 = 60%."},
+{topic:"percentages",en:"A shirt costs 200,000 kip. It has a 15% discount. How much is the discount?",lo:"ເສື້ອໂຕໜຶ່ງລາຄາ 200,000 ກີບ. ມີສ່ວນຫຼຸດ 15%. ສ່ວນຫຼຸດເປັນເງິນເທົ່າໃດ?",opts:[["15,000 kip","15,000 ກີບ"],["20,000 kip","20,000 ກີບ"],["30,000 kip","30,000 ກີບ"],["35,000 kip","35,000 ກີບ"]],a:2,ex:"Find 15% of 200,000: 0.15 × 200,000 = 30,000 kip. The discount is 30,000 kip.",lx:"ຫາ 15% ຂອງ 200,000: 0.15 × 200,000 = 30,000 ກີບ. ດັ່ງນັ້ນ ສ່ວນຫຼຸດແມ່ນ 30,000 ກີບ."},
+{topic:"percentages",en:"A student answers 18 out of 20 questions correctly. What percentage is correct?",lo:"ນັກຮຽນຄົນໜຶ່ງຕອບຖືກ 18 ຂໍ້ ຈາກທັງໝົດ 20 ຂໍ້. ຄິດເປັນຈັກເປີເຊັນ?",opts:[["80%","80%"],["85%","85%"],["90%","90%"],["95%","95%"]],a:2,ex:"Divide the correct answers by the total: 18 ÷ 20 = 0.9. Multiply by 100: 90%.",lx:"ນຳຈຳນວນຂໍ້ທີ່ຕອບຖືກຫານດ້ວຍຈຳນວນຂໍ້ທັງໝົດ: 18 ÷ 20 = 0.9. ຄູນດ້ວຍ 100 ໄດ້ 90%."},
+{topic:"percentages",en:"Increase 80 by 25%. What is the new value?",lo:"ຈົ່ງເພີ່ມ 80 ຂຶ້ນອີກ 25%. ຄ່າໃໝ່ແມ່ນເທົ່າໃດ?",opts:[["85","85"],["95","95"],["100","100"],["105","105"]],a:2,ex:"First find 25% of 80: 0.25 × 80 = 20. Add the increase: 80 + 20 = 100.",lx:"ກ່ອນອື່ນ ຫາ 25% ຂອງ 80: 0.25 × 80 = 20. ແລ້ວບວກຈຳນວນທີ່ເພີ່ມ: 80 + 20 = 100."},
+{topic:"percentages",en:"A bag costs 150,000 kip. Its price is reduced by 20%. What is the sale price?",lo:"ກະເປົາໃບໜຶ່ງລາຄາ 150,000 ກີບ. ລາຄາຫຼຸດລົງ 20%. ລາຄາຫຼັງຫຼຸດແມ່ນເທົ່າໃດ?",opts:[["100,000 kip","100,000 ກີບ"],["110,000 kip","110,000 ກີບ"],["120,000 kip","120,000 ກີບ"],["130,000 kip","130,000 ກີບ"]],a:2,ex:"Find the discount: 20% of 150,000 = 30,000 kip. Subtract it from the original price: 150,000 − 30,000 = 120,000 kip.",lx:"ຫາສ່ວນຫຼຸດ: 20% ຂອງ 150,000 = 30,000 ກີບ. ນຳໄປລົບອອກຈາກລາຄາເດີມ: 150,000 − 30,000 = 120,000 ກີບ."}
+];
+
+let current=0;
+let answers=Array(questions.length).fill(null);
+let studentName="",className="";
+const $=id=>document.getElementById(id);
+$("startBtn").addEventListener("click",()=>{
+  studentName=$("studentName").value.trim();
+  className=$("className").value.trim();
+  if(!studentName){alert("Please enter the student's name. | ກະລຸນາປ້ອນຊື່ນັກຮຽນ.");$("studentName").focus();return;}
+  $("startScreen").classList.add("hidden");$("quizScreen").classList.remove("hidden");renderQuestion();
+});
+function renderQuestion(){
+  const q=questions[current],topic=topics[q.topic],answered=answers[current]!==null;
+  $("questionCounter").textContent=`Question ${current+1} of ${questions.length} | ຂໍ້ ${current+1} ຈາກ ${questions.length}`;
+  $("scoreCounter").textContent=`Score: ${answers.filter((a,i)=>a===questions[i].a).filter(a=>a!==null).length} / ${questions.length}`;
+  $("progressFill").style.width=`${((current+1)/questions.length)*100}%`;
+  $("topicLabel").textContent=topic.title;
+  $("questionEnglish").textContent=q.en;
+  $("questionLao").textContent=q.lo;
+  const firstOfTopic=current===0||questions[current-1].topic!==q.topic;
+  const ex=$("topicExample");
+  if(firstOfTopic){
+    ex.classList.remove("hidden");
+    ex.innerHTML=`<div class="eyebrow">Worked example | ຕົວຢ່າງການແກ້ໂຈດ</div><p><strong>English:</strong> ${topic.example.en}</p><p class="lao"><strong>ພາສາລາວ:</strong> ${topic.example.lo}</p>`;
+  }else{ex.classList.add("hidden");ex.innerHTML="";}
+  $("options").innerHTML="";
+  q.opts.forEach((o,i)=>{
+    const btn=document.createElement("button");btn.className="option";btn.type="button";
+    btn.innerHTML=`<span class="letter">${"ABCD"[i]}</span><span><strong>${escapeHtml(o[0])}</strong><br><span class="lao">${escapeHtml(o[1])}</span></span>`;
+    if(answered){btn.disabled=true;if(i===q.a)btn.classList.add("correct");if(i===answers[current]&&i!==q.a)btn.classList.add("incorrect");}
+    else btn.addEventListener("click",()=>chooseAnswer(i));
+    $("options").appendChild(btn);
+  });
+  const fb=$("feedback");
+  if(answered)showFeedback(answers[current]);else{fb.className="feedback hidden";fb.innerHTML="";}
+  $("prevBtn").disabled=current===0;
+  $("nextBtn").disabled=!answered;
+  $("nextBtn").textContent=current===questions.length-1?"Finish Quiz | ສິ້ນສຸດ":"Next → | ຕໍ່ໄປ";
+}
+function chooseAnswer(index){
+  if(answers[current]!==null)return;
+  answers[current]=index;
+  renderQuestion();
+}
+function showFeedback(selected){
+  const q=questions[current],correct=selected===q.a,fb=$("feedback");
+  fb.className="feedback "+(correct?"good":"bad");
+  fb.innerHTML=`<h3>${correct?"✓ Correct! | ຖືກຕ້ອງ!":"✗ Not quite. | ຍັງບໍ່ຖືກ."}</h3>
+  <p>${correct?"Well done! You selected the correct answer.":"The correct answer is "+ "ABCD"[q.a]+": "+q.opts[q.a][0]+"."}</p>
+  <p class="lao">${correct?"ເກັ່ງຫຼາຍ! ທ່ານເລືອກຄຳຕອບຖືກຕ້ອງ.":"ຄຳຕອບທີ່ຖືກແມ່ນ "+ "ABCD"[q.a]+": "+q.opts[q.a][1]+"."}</p>
+  <p class="explain-label">Explanation in English</p><p>${q.ex}</p>
+  <p class="explain-label lao">ຄຳອະທິບາຍພາສາລາວ</p><p class="lao">${q.lx}</p>`;
+}
+$("prevBtn").addEventListener("click",()=>{if(current>0){current--;renderQuestion();}});
+$("nextBtn").addEventListener("click",()=>{
+  if(answers[current]===null)return;
+  if(current<questions.length-1){current++;renderQuestion();}else showResults();
+});
+function showResults(){
+  const correct=answers.reduce((n,a,i)=>n+(a===questions[i].a?1:0),0),wrong=questions.length-correct,pct=Math.round(correct/questions.length*100);
+  $("quizScreen").classList.add("hidden");$("resultScreen").classList.remove("hidden");
+  $("studentResult").textContent=`Student: ${studentName} | Class: ${className||"Not provided"}`;
+  $("correctCount").textContent=correct;$("incorrectCount").textContent=wrong;$("percentage").textContent=pct+"%";$("finalScore").textContent=correct;
+  let en,lo;
+  if(pct>=90){en="Excellent work! You have demonstrated a strong understanding of these topics.";lo="ດີເລີດ! ທ່ານສະແດງໃຫ້ເຫັນວ່າເຂົ້າໃຈຫົວຂໍ້ເຫຼົ່ານີ້ໄດ້ດີຫຼາຍ.";}
+  else if(pct>=75){en="Very good! Keep practising to strengthen your skills.";lo="ດີຫຼາຍ! ຈົ່ງຝຶກຝົນຕໍ່ໄປເພື່ອພັດທະນາທັກສະໃຫ້ເຂັ້ມແຂງຂຶ້ນ.";}
+  else if(pct>=50){en="Good effort. Review the explanations and practise the topics again.";lo="ມີຄວາມພະຍາຍາມດີ. ຈົ່ງທົບທວນຄຳອະທິບາຍ ແລະ ຝຶກຫັດຫົວຂໍ້ຕ່າງໆອີກຄັ້ງ.";}
+  else{en="Keep practising. Read the worked examples and explanations carefully, then try again.";lo="ຈົ່ງຝຶກຝົນຕໍ່ໄປ. ອ່ານຕົວຢ່າງການແກ້ໂຈດ ແລະ ຄຳອະທິບາຍໃຫ້ລະອຽດ ແລ້ວລອງເຮັດອີກຄັ້ງ.";}
+  $("performance").textContent=en;$("performanceLao").textContent=lo;
+  buildReview();
+}
+function buildReview(){
+  $("reviewList").innerHTML="";
+  questions.forEach((q,i)=>{
+    const chosen=answers[i],isCorrect=chosen===q.a;
+    const div=document.createElement("div");div.className="review-item";
+    div.innerHTML=`<h3>Question ${i+1} • ${topics[q.topic].title}</h3>
+    <p><strong>${escapeHtml(q.en)}</strong></p><p class="lao">${escapeHtml(q.lo)}</p>
+    <p class="${isCorrect?"review-correct":"review-wrong"}">${isCorrect?"Correct":"Incorrect"} — Your answer: ${"ABCD"[chosen]} (${escapeHtml(q.opts[chosen][0])})</p>
+    <p><strong>Correct answer:</strong> ${"ABCD"[q.a]} (${escapeHtml(q.opts[q.a][0])})</p>
+    <p><strong>English explanation:</strong> ${escapeHtml(q.ex)}</p>
+    <p class="lao"><strong>ຄຳອະທິບາຍພາສາລາວ:</strong> ${escapeHtml(q.lx)}</p>`;
+    $("reviewList").appendChild(div);
+  });
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+$("reviewBtn").addEventListener("click",()=>{$("reviewArea").classList.toggle("hidden");$("reviewBtn").textContent=$("reviewArea").classList.contains("hidden")?"Review Answers | ກວດເບິ່ງຄຳຕອບ":"Hide Review | ເຊື່ອງຄຳຕອບ";});
+$("printBtn").addEventListener("click",()=>window.print());
+$("restartBtn").addEventListener("click",()=>{current=0;answers=Array(questions.length).fill(null);$("resultScreen").classList.add("hidden");$("startScreen").classList.remove("hidden");$("reviewArea").classList.add("hidden");});
+</script>
+</body>
+</html>
